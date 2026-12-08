@@ -1,0 +1,24 @@
+# Experiment 6: Linux Memory Management Commands and System Calls
+
+# 1. System Memory Overview (free & /proc/meminfo)
+free
+free -h
+free -m
+grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal' /proc/meminfo
+
+# 2. Virtual Memory Statistics (vmstat)
+vmstat
+vmstat 1 4
+vmstat -s | head -n 6
+
+# 3. Compile and Run malloc.c
+gcc malloc.c -o malloc
+./malloc
+
+# 4. Compile and Run sbrk.c
+gcc sbrk.c -o sbrk
+./sbrk
+
+# 5. Process Memory Inspection (VSZ & RSS)
+ps -eo pid,vsz,rss,comm --sort=-rss | head -n 6
+cat /proc/self/status | grep -E "VmSize|VmRSS"

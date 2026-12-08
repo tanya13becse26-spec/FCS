@@ -1,0 +1,21 @@
+# Experiment 13: Monitoring System Performance in Linux
+
+# 1. CPU Load & Live Process View (uptime, top)
+uptime
+cat /proc/loadavg
+nproc
+top -b -n 1 -w 92 | head -n 14
+
+# 2. Memory & Swap Activity (vmstat, free)
+vmstat 1 5
+free -h
+
+# 3. Disk Usage & Process Ranking (df, ps)
+df -h /
+ps aux --sort=-%cpu | head -n 5 | cut -c1-92
+ps -eo pid,ppid,%cpu,%mem,comm --sort=-%mem | head -n 5
+
+# 4. Interactive Monitoring & Disk I/O (htop, iostat)
+sudo apt install htop sysstat
+htop
+iostat -x 1 3

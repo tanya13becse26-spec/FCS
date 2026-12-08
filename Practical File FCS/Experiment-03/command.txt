@@ -1,0 +1,29 @@
+# Experiment 3: Directory-Oriented Commands (cd, pwd, mkdir, rmdir)
+
+# 1. pwd and mkdir
+pwd
+mkdir Project
+mkdir -v Project/src Project/docs
+mkdir -p Project/src/main/utils
+ls -R Project
+
+# 2. cd (Change Directory)
+cd Project
+pwd
+cd src/main
+cd ..
+pwd
+cd -
+cd /
+pwd
+cd ~
+pwd
+
+# 3. Permissions & rmdir
+mkdir -m 700 secret
+ls -ld secret Project
+rmdir -v secret
+rmdir Project
+rmdir -v Project/docs
+rmdir -pv Project/src/main/utils
+ls

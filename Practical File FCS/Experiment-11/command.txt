@@ -1,0 +1,22 @@
+# Experiment 11: Creating and Configuring a Cloud-Based Virtual Machine
+
+# 1. Connect to Cloud VM over SSH
+chmod 400 key.pem
+ssh -i key.pem ubuntu@<public-ip>
+
+# 2. Inspect Cloud VM Resources & OS
+hostname
+whoami
+uname -a
+cat /etc/os-release | head -n 2
+nproc
+free -h
+df -h /
+
+# 3. Basic File Operations on Cloud VM
+mkdir cloudlab
+cd cloudlab
+echo "Hello from the cloud VM" > hello.txt
+cat hello.txt
+ls -l
+pwd

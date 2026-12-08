@@ -1,0 +1,38 @@
+# Experiment 2: Basic Linux Commands - Navigation, File Manipulation and Viewing
+
+# 1. Navigation Commands (pwd, ls, cd)
+pwd
+ls
+ls -l
+ls -a
+ls -lh
+ls -R
+cd Documents
+
+# 2. File Manipulation Commands (cp, mv, rm)
+cp notes.txt notes_copy.txt
+cp -v notes.txt Practical/
+cp -r Practical Backup
+mv notes_copy.txt Documents/
+mv -v data.txt data_old.txt
+ls
+ls Documents Backup
+
+# 3. File Viewing Commands (cat, head, tail, wc, less)
+cat notes.txt
+cat -n notes.txt
+head -n 5 data_old.txt
+tail -n 3 data_old.txt
+wc -l data_old.txt
+less data_old.txt
+
+# 4. Removing Files & Directories
+rm -v Practical/notes.txt
+rmdir Practical
+rm -r Backup
+ls
+
+# 5. Locating Binaries & Manual Summaries (whereis, whatis)
+whereis ls
+whereis cp
+whatis ls cat cp

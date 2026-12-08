@@ -1,0 +1,17 @@
+# Experiment 5: Process Management using fork(), exec() and wait()
+
+# 1. Compile and execute fork.c
+gcc fork.c -o fork
+./fork
+
+# 2. Compile and execute wait.c
+gcc wait.c -o wait
+./wait
+
+# 3. Compile and execute exec.c
+gcc exec.c -o exec
+./exec
+
+# 4. View running processes and status
+ps -f
+ps -o pid,ppid,stat,cmd
