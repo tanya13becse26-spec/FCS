@@ -1,0 +1,53 @@
+================================================================================
+EXPERIMENT 10: Cloud Computing Concepts: IaaS, PaaS, SaaS and Deployment Models
+================================================================================
+
+AIM:
+To understand the basic concepts of cloud computing, including cloud service
+models (IaaS, PaaS, SaaS) and deployment models through hands-on activities.
+
+Note: This is a conceptual & classification experiment (no CLI commands used).
+
+
+1. CLOUD COMPUTING CHARACTERISTICS
+--------------------------------------------------------------------------------
+- On-demand self-service
+- Broad network access
+- Resource pooling
+- Rapid elasticity
+- Measured service
+
+
+2. CLOUD SERVICE MODELS
+--------------------------------------------------------------------------------
+- IaaS (Infrastructure as a Service):
+  Provider manages: Networking, Storage, Servers, Virtualization.
+  Customer manages: OS, Middleware, Runtime, Data, Applications.
+  Examples: Amazon EC2, Google Compute Engine, Azure Virtual Machines.
+
+- PaaS (Platform as a Service):
+  Provider manages: Networking, Storage, Servers, Virtualization, OS, Middleware, Runtime.
+  Customer manages: Data, Applications.
+  Examples: Google App Engine, Heroku, Azure App Service.
+
+- SaaS (Software as a Service):
+  Provider manages: Entire stack (Networking through Applications).
+  Customer manages: Only user data/configuration.
+  Examples: Gmail, Google Docs, Microsoft 365, Dropbox.
+
+
+3. CLOUD DEPLOYMENT MODELS
+--------------------------------------------------------------------------------
+- Public Cloud    : Offered over Internet to many customers (AWS, Azure, GCP).
+- Private Cloud   : Dedicated to a single organisation (on-site or hosted).
+- Hybrid Cloud    : Combination of private and public clouds.
+- Community Cloud : Shared by several organisations with common requirements.
+
+
+4. HANDS-ON ACTIVITY: CLASSIFYING CLOUD SERVICES
+--------------------------------------------------------------------------------
+- Gmail / Google Docs   -> SaaS (User manages: Mails, documents)
+- Google App Engine     -> PaaS (User manages: Application code and data)
+- Amazon EC2 instance   -> IaaS (User manages: OS, runtime, apps, data)
+- Dropbox / Google Drive-> SaaS (User manages: Uploaded files)
+- Heroku                -> PaaS (User manages: Application and configuration)

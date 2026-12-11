@@ -1,0 +1,25 @@
+================================================================================
+EXPERIMENT 12: Virtualization using a Virtual Machine
+================================================================================
+
+AIM:
+To understand the concept of virtualization by creating and using a virtual
+machine in a virtualization environment.
+
+
+1. VIRTUALIZATION CONCEPTS
+--------------------------------------------------------------------------------
+- Type 1 Hypervisor (Bare-metal): VMware ESXi, Microsoft Hyper-V, KVM, Xen.
+- Type 2 Hypervisor (Hosted)    : Oracle VirtualBox, VMware Workstation.
+- VM Setup in VirtualBox        : Linux / Ubuntu (64-bit), 4096 MB RAM, 2 CPUs,
+                                  25 GB virtual disk, Guest Additions & Snapshots.
+
+
+2. VERIFYING VIRTUAL HARDWARE INSIDE THE GUEST VM
+--------------------------------------------------------------------------------
+$ lscpu | grep -E 'Architecture|^CPU\(s\)|Model name|Hypervisor|Virtualization type'
+$ free -h
+$ df -h /
+$ lsblk | head -n 6
+$ nproc
+$ uname -m

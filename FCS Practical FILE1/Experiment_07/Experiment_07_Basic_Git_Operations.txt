@@ -1,0 +1,44 @@
+================================================================================
+EXPERIMENT 7: Basic Git Operations (Version Control)
+================================================================================
+
+AIM:
+To understand the basic concepts of version control and perform fundamental Git
+operations: repository creation, staging, committing and viewing commit history.
+
+
+1. GIT VERSION & CONFIGURATION
+--------------------------------------------------------------------------------
+$ git --version
+$ git config --global user.name "Tanya"
+$ git config --global user.email "tanya@example.com"
+$ git config --list | head -n 6
+
+
+2. CREATING A REPOSITORY
+--------------------------------------------------------------------------------
+$ mkdir myproject
+$ cd myproject
+$ git init
+$ git status
+
+
+3. STAGING AND COMMITTING
+--------------------------------------------------------------------------------
+$ echo "Hello Git" > readme.txt
+$ echo "print('hi')" > hello.py
+$ git status
+$ git add readme.txt
+$ git status -s
+$ git add .
+$ git commit -m "Initial commit"
+
+
+4. VIEWING CHANGES AND COMMIT HISTORY
+--------------------------------------------------------------------------------
+$ echo "Second line" >> readme.txt
+$ git diff
+$ git add readme.txt
+$ git commit -m "Update readme"
+$ git log --oneline
+$ git log -n 1

@@ -1,0 +1,51 @@
+================================================================================
+EXPERIMENT 8: Basic Linux Command-Line Operations and Command Help
+================================================================================
+
+AIM:
+To learn and execute basic Linux command-line operations for file management,
+directory navigation, file viewing, and getting help about commands through the terminal.
+
+
+1. FILE MANAGEMENT & REDIRECTION
+--------------------------------------------------------------------------------
+$ mkdir labwork
+$ cd labwork
+$ touch a.txt b.txt c.txt
+$ echo "Linux is fun" > a.txt
+$ echo "Learning commands" >> a.txt
+$ cat a.txt
+$ ls -l
+$ cp a.txt d.txt
+$ mv b.txt notes.txt
+$ rm c.txt
+$ ls
+
+
+2. VIEWING AND SEARCHING
+--------------------------------------------------------------------------------
+$ wc a.txt
+$ head -n 1 a.txt
+$ tail -n 1 a.txt
+$ grep -n Linux a.txt
+$ find . -name '*.txt'
+$ sort a.txt
+
+
+3. FILE PERMISSIONS (chmod)
+--------------------------------------------------------------------------------
+$ ls -l a.txt
+$ chmod 600 a.txt
+$ ls -l a.txt
+$ chmod u+x a.txt
+$ ls -l a.txt
+
+
+4. GETTING HELP
+--------------------------------------------------------------------------------
+$ ls --help | head -n 4
+$ help cd | head -n 3
+$ man ls | head -n 10
+$ whatis pwd
+$ type cd
+$ which ls

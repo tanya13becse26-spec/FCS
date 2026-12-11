@@ -1,0 +1,41 @@
+================================================================================
+EXPERIMENT 3: Directory-Oriented Commands: cd, pwd, mkdir, rmdir
+================================================================================
+
+AIM:
+To execute the directory-oriented commands cd, pwd, mkdir and rmdir along with
+their options.
+
+
+1. pwd AND mkdir COMMANDS
+--------------------------------------------------------------------------------
+$ pwd
+$ mkdir Project
+$ mkdir -v Project/src Project/docs
+$ mkdir -p Project/src/main/utils
+$ ls -R Project
+
+
+2. cd (CHANGE DIRECTORY) COMMANDS
+--------------------------------------------------------------------------------
+$ cd Project
+$ pwd
+$ cd src/main
+$ cd ..
+$ pwd
+$ cd -
+$ cd /
+$ pwd
+$ cd ~
+$ pwd
+
+
+3. rmdir (REMOVE EMPTY DIRECTORY) COMMANDS
+--------------------------------------------------------------------------------
+$ mkdir -m 700 secret
+$ ls -ld secret Project
+$ rmdir -v secret
+$ rmdir Project
+$ rmdir -v Project/docs
+$ rmdir -pv Project/src/main/utils
+$ ls

@@ -1,0 +1,49 @@
+================================================================================
+EXPERIMENT 4: Basic and User Status Commands
+================================================================================
+
+AIM:
+To execute the basic and user status commands: su, sudo, man, help, history,
+who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and clear.
+
+
+1. USER AND SYSTEM INFORMATION
+--------------------------------------------------------------------------------
+$ whoami
+$ id
+$ hostname
+$ uname
+$ uname -r
+$ uname -a
+$ date
+$ date +"%d-%m-%Y %H:%M:%S"
+$ date +%A
+$ uptime
+$ free -h
+
+
+2. SESSION, TERMINAL, CALENDAR, HISTORY AND SHELL HELP
+--------------------------------------------------------------------------------
+$ who
+$ tty
+$ cal
+$ cal -y
+$ help pwd | head -n 5
+$ history | tail -n 6
+
+
+3. MANUAL PAGES AND PRIVILEGE SWITCHING (man, sudo, su)
+--------------------------------------------------------------------------------
+$ man date | head -n 12
+$ sudo whoami
+$ su <username>
+$ su -
+$ sudo -i
+
+
+4. TERMINAL AND SYSTEM POWER CONTROL
+--------------------------------------------------------------------------------
+$ clear
+$ sudo reboot
+$ sudo poweroff
+$ shutdown now

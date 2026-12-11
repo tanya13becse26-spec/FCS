@@ -1,0 +1,103 @@
+================================================================================
+EXPERIMENT 1: Installation & Configuration of Linux, GCC Compiler, Time Stamping and Makefile
+================================================================================
+
+1. INSTALLATION OF LINUX (UBUNTU) IN VIRTUALBOX
+--------------------------------------------------------------------------------
+- Create VM in VirtualBox: Ubuntu (64-bit), 4096 MB RAM, 2 CPUs, 25 GB VDI.
+- Install Ubuntu 24.04 LTS (Normal installation, user: tanya, host: tanya-VirtualBox).
+
+Verification Commands:
+$ cat /etc/os-release | head -n 4
+$ uname -r
+$ whoami
+$ hostname
+
+
+2. CONFIGURATION & CUSTOMISATION OF LINUX
+--------------------------------------------------------------------------------
+System Update & Upgrade Commands:
+$ sudo apt update
+$ sudo apt upgrade
+
+Alias & Prompt Customisation Commands:
+$ echo "alias ll='ls -alF'" >> ~/.bashrc
+$ tail -n 2 ~/.bashrc
+$ ll
+$ echo $PS1
+$ sudo hostnamectl set-hostname NewName
+
+
+3. INSTALLATION OF GCC ON LINUX
+--------------------------------------------------------------------------------
+Commands:
+$ gcc --version
+$ sudo apt update
+$ sudo apt install build-essential
+$ gcc -v 2>&1 | tail -n 2
+
+
+4. COMPILATION AND EXECUTION OF A C PROGRAM
+--------------------------------------------------------------------------------
+Create C file using nano:
+$ nano File1.c
+
+Sample C Code (File1.c):
+#include <stdio.h>
+
+int main()
+{
+    printf("Hello, I am Tanya. This is my Fundamentals of Computer Science practical.\n");
+    return 0;
+}
+
+Compilation & Execution Commands:
+$ ls
+$ cat File1.c
+$ gcc File1.c
+$ ./a.out
+$ gcc File1.c -o hello
+$ ./hello
+
+
+5. TIME STAMPING
+--------------------------------------------------------------------------------
+Commands to create, inspect, and modify file timestamps (Access, Modify, Change):
+$ touch Time.txt
+$ echo "Time stamping demo" > Time.txt
+$ stat Time.txt
+$ touch -a -t 202001150930.00 Time.txt
+$ touch -m -t 202203201845.00 Time.txt
+$ stat Time.txt
+$ ls -l Time.txt
+$ ls -lu Time.txt
+$ ls -lc Time.txt
+
+Additional Directory & Timestamp Practice (g4.txt):
+$ mkdir g4
+$ cd g4
+$ touch g4.txt
+$ nano g4.txt
+$ cat g4.txt
+$ ls -lu g4.txt
+$ ls -l
+$ ls -lc
+$ stat g4.txt
+
+
+6. AUTOMATING EXECUTION USING MAKEFILE
+--------------------------------------------------------------------------------
+Makefile Content (use TAB before commands):
+hello: File1.c
+	gcc File1.c -o hello
+
+clean:
+	rm -f hello a.out
+
+Make Commands:
+$ make
+$ ./hello
+$ touch File1.c
+$ make
+$ make clean
+$ ls

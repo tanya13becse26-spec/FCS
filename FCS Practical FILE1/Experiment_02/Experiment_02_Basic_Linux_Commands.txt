@@ -1,0 +1,53 @@
+================================================================================
+EXPERIMENT 2: Basic Linux Commands: Navigation, File Manipulation and Viewing
+================================================================================
+
+AIM:
+To learn the basic commands of the Linux operating system for navigation (ls, cd),
+file manipulation (cp, mv, rm) and file viewing (cat, less), and the commands
+whereis and whatis, along with their options.
+
+
+1. NAVIGATION COMMANDS (pwd, ls, cd)
+--------------------------------------------------------------------------------
+$ pwd
+$ ls
+$ ls -l
+$ ls -a
+$ ls -lh
+$ ls -R
+$ cd <directory_name>
+
+
+2. FILE MANIPULATION COMMANDS (cp, mv, rm, rmdir)
+--------------------------------------------------------------------------------
+$ cp notes.txt notes_copy.txt
+$ cp -v notes.txt Practical/
+$ cp -r Practical Backup
+$ mv notes_copy.txt Documents/
+$ mv -v data.txt data_old.txt
+$ ls
+$ ls Documents Backup
+
+Cleanup Commands:
+$ rm -v Practical/notes.txt
+$ rmdir Practical
+$ rm -r Backup
+
+
+3. FILE VIEWING COMMANDS (cat, head, tail, wc, less)
+--------------------------------------------------------------------------------
+$ cat notes.txt
+$ cat -n notes.txt
+$ head -n 5 data_old.txt
+$ tail -n 3 data_old.txt
+$ wc -l data_old.txt
+$ less data_old.txt
+(Inside less: Space = next page, b = back, /text = search, q = quit)
+
+
+4. COMMAND LOCATION AND DESCRIPTION (whereis, whatis)
+--------------------------------------------------------------------------------
+$ whereis ls
+$ whereis cp
+$ whatis ls cat cp

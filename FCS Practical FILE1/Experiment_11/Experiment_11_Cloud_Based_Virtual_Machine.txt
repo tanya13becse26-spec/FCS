@@ -1,0 +1,38 @@
+================================================================================
+EXPERIMENT 11: Creating and Configuring a Cloud-Based Virtual Machine
+================================================================================
+
+AIM:
+To create and configure a cloud-based virtual machine and perform basic Linux
+operations on it.
+
+
+1. CREATING & CONNECTING TO A CLOUD VM (AWS EC2 / GCP / AZURE)
+--------------------------------------------------------------------------------
+- Launch Ubuntu Server 24.04 LTS instance (e.g., tanya-vm, 1-2 vCPUs, 1-4 GB RAM).
+- Download SSH key pair (.pem) and allow TCP port 22 (SSH) in firewall/security group.
+
+SSH Connection Commands:
+$ chmod 400 key.pem
+$ ssh -i key.pem ubuntu@<public-ip>
+
+
+2. VERIFYING VM IDENTITY AND RESOURCES
+--------------------------------------------------------------------------------
+$ hostname
+$ whoami
+$ uname -a
+$ cat /etc/os-release | head -n 2
+$ nproc
+$ free -h
+$ df -h /
+
+
+3. BASIC FILE & DIRECTORY OPERATIONS ON THE CLOUD VM
+--------------------------------------------------------------------------------
+$ mkdir cloudlab
+$ cd cloudlab
+$ echo "Hello from the cloud VM" > hello.txt
+$ cat hello.txt
+$ ls -l
+$ pwd

@@ -1,0 +1,53 @@
+================================================================================
+EXPERIMENT 9: GitHub Repository and Synchronising Local and Remote Repositories
+================================================================================
+
+AIM:
+To create and manage a GitHub repository and to synchronise the local and remote
+repositories using basic Git commands.
+
+
+1. CREATING A REPOSITORY ON GITHUB (WEB WORKFLOW)
+--------------------------------------------------------------------------------
+- Sign in to github.com -> Click '+' -> New repository (e.g., lab-repo).
+- Copy repository URL: https://github.com/<username>/lab-repo.git
+- Authenticate using a Personal Access Token when pushing over HTTPS.
+
+
+2. CREATING A BARE REMOTE REPOSITORY AND CLONING IT
+--------------------------------------------------------------------------------
+$ mkdir remote
+$ cd remote
+$ git init --bare lab-repo.git
+$ cd ~
+$ git clone ~/remote/lab-repo.git mylab
+
+
+3. PUSHING LOCAL COMMITS TO THE REMOTE
+--------------------------------------------------------------------------------
+$ cd mylab
+$ echo "# My Lab Repo" > README.md
+$ git add README.md
+$ git commit -m "Add README"
+$ git branch -M main
+$ git remote -v
+$ git push -u origin main
+
+
+4. SIMULATING COLLABORATOR, FETCHING AND PULLING CHANGES
+--------------------------------------------------------------------------------
+Collaborator Clone & Push:
+$ cd ~
+$ git clone ~/remote/lab-repo.git friend
+$ cd friend
+$ echo "Added by a collaborator" >> README.md
+$ git commit -am "Collaborator update"
+$ git push
+
+Fetching & Pulling in Local Repo:
+$ cd ~/mylab
+$ git fetch
+$ git status -sb
+$ git pull
+$ cat README.md
+$ git log --oneline

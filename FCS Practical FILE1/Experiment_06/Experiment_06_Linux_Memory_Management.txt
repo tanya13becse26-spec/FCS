@@ -1,0 +1,87 @@
+================================================================================
+EXPERIMENT 6: Linux Memory Management Commands and System Calls
+================================================================================
+
+AIM:
+To implement Linux memory management commands (free, vmstat) and memory allocation
+system calls (malloc, sbrk), and analyse how memory is allocated and used.
+
+
+1. free COMMAND & /proc/meminfo
+--------------------------------------------------------------------------------
+$ free
+$ free -h
+$ free -m
+$ grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal' /proc/meminfo
+
+
+2. vmstat COMMAND
+--------------------------------------------------------------------------------
+$ vmstat
+$ vmstat 1 4
+$ vmstat -s | head -n 6
+
+
+3. MEMORY ALLOCATION USING malloc() (malloc1.c)
+--------------------------------------------------------------------------------
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int i, n = 5;
+    int *arr = (int *)malloc(n * sizeof(int));
+
+    if (arr == NULL) {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+    for (i = 0; i < n; i++)
+        arr[i] = (i + 1) * 10;
+
+    printf("Memory allocated at address %p\n", (void *)arr);
+    for (i = 0; i < n; i++)
+        printf("arr[%d] = %d\n", i, arr[i]);
+
+    free(arr);
+    printf("Memory released using free()\n");
+    return 0;
+}
+
+Commands to Compile & Run:
+$ gcc malloc1.c -o malloc1
+$ ./malloc1
+
+
+4. MEMORY ALLOCATION USING sbrk() (sbrk1.c)
+--------------------------------------------------------------------------------
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int main()
+{
+    void *start = sbrk(0);
+    printf("Initial program break  : %p\n", start);
+
+    void *p = sbrk(4096);
+    printf("sbrk(4096) returned    : %p\n", p);
+    printf("Program break after it : %p\n", sbrk(0));
+
+    int *a = (int *)malloc(1000 * sizeof(int));
+    printf("malloc(4000) returned  : %p\n", (void *)a);
+    printf("Program break now      : %p\n", sbrk(0));
+
+    free(a);
+    return 0;
+}
+
+Commands to Compile & Run:
+$ gcc sbrk1.c -o sbrk1
+$ ./sbrk1
+
+
+5. MEMORY USED BY RUNNING PROCESSES
+--------------------------------------------------------------------------------
+$ ps -eo pid,vsz,rss,comm --sort=-rss | head -n 6
+$ cat /proc/self/status | grep -E "VmSize|VmRSS"

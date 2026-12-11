@@ -1,0 +1,40 @@
+================================================================================
+EXPERIMENT 13: Monitoring System Performance in Linux
+================================================================================
+
+AIM:
+To analyse computer system performance by monitoring CPU utilisation, memory
+usage, disk activity and running processes using top, htop, vmstat, iostat and free.
+
+
+1. CPU LOAD AND RUNNING PROCESSES (uptime, top)
+--------------------------------------------------------------------------------
+$ uptime
+$ cat /proc/loadavg
+$ nproc
+$ top -b -n 1 -w 92 | head -n 14
+(Interactive top keys: q = quit, k = kill process, M = sort by memory, P = sort by CPU)
+
+
+2. MEMORY AND SYSTEM ACTIVITY (vmstat, free)
+--------------------------------------------------------------------------------
+$ vmstat 1 5
+$ free -h
+
+
+3. DISK USAGE AND PROCESS LISTING (df, ps)
+--------------------------------------------------------------------------------
+$ df -h /
+$ ps aux --sort=-%cpu | head -n 5 | cut -c1-92
+$ ps -eo pid,ppid,%cpu,%mem,comm --sort=-%mem | head -n 5
+
+
+4. INTERACTIVE & I/O MONITORING TOOLS (htop, iostat)
+--------------------------------------------------------------------------------
+Installation & Usage Commands:
+$ sudo apt install htop
+$ htop
+(Press F10 or q to quit htop)
+
+$ sudo apt install sysstat
+$ iostat -x 1 3
