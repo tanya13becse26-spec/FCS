@@ -1,2 +1,0 @@
-# Experiment 10: Cloud Computing Concepts (IaaS, PaaS, SaaS and Deployment Models)
-# Conceptual & Classification Practical (No terminal commands; see notes.txt for model comparison)

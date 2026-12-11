@@ -1,9 +1,0 @@
-# Experiment 12: Virtualization using a Virtual Machine
-
-# Inspect Virtual Hardware & Hypervisor inside Guest OS
-lscpu | grep -E 'Architecture|^CPU\(s\)|Model name|Hypervisor|Virtualization type'
-free -h
-df -h /
-lsblk | head -n 6
-nproc
-uname -m

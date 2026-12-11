@@ -1,6 +1,0 @@
-# Experiment 12: Virtualization using a Virtual Machine
-
-- Hypervisor Used: Oracle VirtualBox (Type 2 Hosted Hypervisor) on Windows Host
-- Guest OS: Ubuntu 24.04 LTS (64-bit)
-- VM Hardware Config: 4096 MB RAM, 2 vCPUs, 25 GB VDI Virtual Disk
-- Additional Setup: VirtualBox Guest Additions installed & VM Snapshot created.
